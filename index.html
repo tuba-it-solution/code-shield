@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuba IT Solution | Professional Code Shield v2.2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050810; color: #f1f5f9; overflow-x: hidden; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        
+        /* Animasi Kustom */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up { animation: fadeIn 0.6s ease-out forwards; }
+
+        .glass-card { 
+            background: rgba(22, 29, 47, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover { border-color: rgba(99, 102, 241, 0.3); box-shadow: 0 0 40px rgba(99, 102, 241, 0.15); }
+
+        .btn-glow:hover { box-shadow: 0 0 25px rgba(99, 102, 241, 0.6); }
+        .active-tab { 
+            border-left: 4px solid #6366f1; 
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, transparent 100%);
+            color: #ffffff; 
+            box-shadow: -10px 0 20px -10px rgba(99, 102, 241, 0.5) inset;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="border-b border-slate-800/80 p-5 bg-[#050810]/90 backdrop-blur-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 group cursor-pointer">
+                <div class="bg-gradient-to-br from-indigo-600 to-indigo-800 p-2.5 rounded-xl shadow-lg shadow-indigo-500/30 group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fas fa-shield-alt text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight leading-none">TUBA <span class="text-indigo-400">IT SOLUTION</span></h1>
+                    <span class="text-[10px] text-indigo-300/70 font-medium tracking-wider">CODE SHIELD ENTERPRISE</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-4 text-slate-500 text-sm font-medium bg-slate-900/50 px-4 py-2 rounded-full border border-slate-800">
+                <span class="flex items-center text-indigo-300"><span class="w-2 h-2 bg-indigo-500 rounded-full mr-2 animate-pulse shadow-[0_0_10px_#6366f1]"></span> System Active</span>
+                <span class="border-l border-slate-700 h-4 mx-2"></span>
+                <span>v2.2 Branding Edition</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 p-4 md:p-10 z-10 relative">
+        
+        <nav class="md:col-span-3 space-y-4 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="flex items-center justify-between px-2 mb-2">
+                <p class="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em]">Protection Suite</p>
+            </div>
+            
+            <div class="flex md:flex-col gap-3 overflow-x-auto no-scrollbar pb-4 md:pb-0 p-1">
+                <button onclick="switchTab('php')" id="btn-php" class="whitespace-nowrap flex-shrink-0 w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all active-tab group">
+                    <div class="p-2 bg-slate-800/50 rounded-lg group-[.active-tab]:bg-indigo-500/20 transition-colors">
+                        <i class="fab fa-php text-2xl group-[.active-tab]:text-indigo-300"></i>
+                    </div>
+                    <span class="font-bold tracking-wide">PHP Shield</span>
+                </button>
+                <button onclick="switchTab('js')" id="btn-js" class="whitespace-nowrap flex-shrink-0 w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all text-slate-400 hover:bg-slate-800/40 group hover:text-slate-200">
+                    <div class="p-2 bg-slate-800/50 rounded-lg group-hover:bg-slate-800 transition-colors">
+                        <i class="fab fa-js text-2xl text-yellow-500/70 group-hover:text-yellow-400"></i>
+                    </div>
+                    <span class="font-bold tracking-wide">JS Scrambler</span>
+                </button>
+                <button onclick="switchTab('html')" id="btn-html" class="whitespace-nowrap flex-shrink-0 w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all text-slate-400 hover:bg-slate-800/40 group hover:text-slate-200">
+                    <div class="p-2 bg-slate-800/50 rounded-lg group-hover:bg-slate-800 transition-colors">
+                        <i class="fas fa-code text-2xl text-orange-500/70 group-hover:text-orange-400"></i>
+                    </div>
+                    <span class="font-bold tracking-wide">HTML Locker</span>
+                </button>
+            </div>
+
+            <div class="mt-6 bg-slate-900/50 border border-indigo-500/20 p-4 rounded-2xl flex items-center justify-between">
+                <div>
+                    <h4 class="text-sm font-bold text-indigo-300">Auto-Branding Overlay</h4>
+                    <p class="text-[10px] text-slate-500">Watermark otomatis di setiap baris output.</p>
+                </div>
+                <div class="relative">
+                    <div class="w-10 h-5 bg-indigo-600/30 rounded-full border border-indigo-500/50"></div>
+                    <div class="absolute right-0.5 top-0.5 w-4 h-4 bg-indigo-400 rounded-full shadow-[0_0_10px_#818cf8]"></div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="md:col-span-9 space-y-6 fade-in-up relative" style="animation-delay: 0.2s;">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-indigo-600/10 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+            
+            <div class="glass-card rounded-[2rem] p-6 md:p-10 shadow-2xl relative overflow-hidden z-20">
+                <div class="flex flex-col md:flex-row justify-between md:items-center mb-8 gap-4 relative border-b border-slate-800/50 pb-6">
+                    <div>
+                        <h2 id="tab-title" class="text-2xl md:text-3xl font-black flex items-center text-white tracking-tight">
+                            <i class="fab fa-php mr-4 text-indigo-500 drop-shadow-[0_0_10px_rgba(99,102,241,0.5)]"></i> PHP SHIELD MODE
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-2 font-medium pl-11">Engine enkripsi tingkat lanjut dengan proteksi Tuba overlay.</p>
+                    </div>
+                    <div class="flex items-center space-x-3 self-start md:self-auto">
+                         <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/30 rounded-full text-[11px] font-bold text-indigo-300 uppercase tracking-widest shadow-[0_0_15px_rgba(99,102,241,0.1)]">
+                            <i class="fas fa-fingerprint mr-2"></i> <span id="badge-mode">Secure PHP</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-8 relative">
+                    <div class="group relative">
+                        <div class="flex justify-between items-end mb-3 px-1">
+                            <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center"><i class="fas fa-code-branch mr-2"></i> Raw Source Code</label>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-purple-500/5 rounded-2xl transform rotate-1 scale-[1.02] opacity-0 group-hover:opacity-100 transition-all duration-500 -z-10"></div>
+                        <textarea id="inputArea" class="w-full h-48 md:h-64 bg-[#0a0e1a]/80 border-2 border-slate-800/80 rounded-2xl p-6 text-indigo-300 code-font focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all placeholder:text-slate-700/50 text-[13px] leading-relaxed resize-none shadow-inner" placeholder="// Tempelkan kode sumber Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 relative z-10">
+                        <button onclick="processCode()" class="btn-glow flex-grow relative group overflow-hidden bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white px-8 py-5 rounded-2xl font-black shadow-xl shadow-indigo-900/30 transition-all transform active:scale-[0.98] flex items-center justify-center tracking-wide text-sm">
+                            <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></span>
+                            <i class="fas fa-shield-halved mr-3 text-lg animate-pulse"></i> AKTIFKAN PROTEKSI + OVERLAY
+                        </button>
+                        <div class="flex gap-3">
+                            <button onclick="copyOutput()" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 text-indigo-300 px-6 py-5 rounded-2xl font-bold transition-all border border-slate-700/50 hover:border-indigo-500/30 hover:text-white group relative overflow-hidden" title="Salin Output">
+                                <i class="fas fa-copy text-lg relative z-10 group-hover:scale-110 transition-transform"></i>
+                            </button>
+                            <button id="downloadBtn" onclick="downloadFile()" class="flex-[2] sm:flex-none bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-400 border border-emerald-600/30 hover:border-emerald-500/50 px-8 py-5 rounded-2xl font-black transition-all shadow-lg shadow-emerald-900/10 flex items-center justify-center whitespace-nowrap tracking-wide text-sm group">
+                                <i class="fas fa-file-arrow-down mr-3 text-lg group-hover:-translate-y-1 transition-transform"></i> 
+                                <span>SIMPAN .PHP</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="animate-float relative" style="animation-delay: 0.5s;">
+                         <div class="flex justify-between items-end mb-3 px-1">
+                            <label class="text-[11px] font-black text-indigo-400 uppercase tracking-widest flex items-center"><i class="fas fa-lock mr-2"></i> Branded Output Result</label>
+                             <span class="text-[10px] text-slate-500 font-medium"><i class="fas fa-circle-check text-emerald-500 mr-1"></i> Tuba Overlay Applied</span>
+                        </div>
+                        <textarea id="outputArea" readonly class="w-full h-48 md:h-64 bg-[#03050a] border-2 border-slate-900/80 rounded-2xl p-6 text-slate-500 focus:text-indigo-300/90 focus:border-indigo-500/30 transition-all code-font text-[12px] leading-relaxed resize-none shadow-inner cursor-not-allowed opacity-80 focus:opacity-100" placeholder="Output terproteksi dengan watermark akan muncul di sini..."></textarea>
+                        <div class="absolute bottom-4 right-6 pointer-events-none">
+                             <i class="fas fa-shield text-indigo-600/10 text-6xl"></i>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 text-center relative z-10">
+                <p class="text-slate-600 text-[11px] font-bold tracking-[0.15em] uppercase flex items-center justify-center">
+                    <span class="opacity-50">© 2026</span> 
+                    <span class="mx-3 text-slate-700">|</span> 
+                    <span class="text-indigo-400/90 font-black flex items-center">
+                        <i class="fas fa-cube mr-2 text-xs"></i> Tuba IT Solution
+                    </span> 
+                    <span class="mx-3 text-slate-700">|</span> 
+                    <span class="opacity-50">Enterprise Encryption Technology</span>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentMode = 'php';
+        // Definisi Watermark untuk setiap bahasa
+        const BRAND_PHP = " /* [TUBA-SHIELD-OVERLAY] */";
+        const BRAND_JS = " // [TUBA-SHIELD-OVERLAY]";
+        const BRAND_HTML_START = "";
+        const BRAND_HTML_END = "";
+
+        function safeB64Encode(str) {
+            try {
+                return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
+                    return String.fromCharCode('0x' + p1);
+                }));
+            } catch(e) { return btoa(str); }
+        }
+
+        function switchTab(mode) {
+            currentMode = mode;
+            // Update UI States
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active-tab'));
+            document.getElementById('btn-' + mode).classList.add('active-tab');
+            
+            const config = {
+                'php': { title: 'PHP SHIELD MODE', icon: 'fab fa-php text-indigo-500', badge: 'Secure PHP', btn: 'SIMPAN .PHP' },
+                'js': { title: 'JS SCRAMBLER MODE', icon: 'fab fa-js text-yellow-400', badge: 'Obfuscated JS', btn: 'SIMPAN .JS' },
+                'html': { title: 'HTML LOCKER MODE', icon: 'fas fa-file-code text-orange-400', badge: 'Encrypted HTML', btn: 'SIMPAN .HTML' }
+            };
+            
+            const sel = config[mode];
+            document.getElementById('tab-title').innerHTML = `<i class="${sel.icon} mr-4 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]"></i> ${sel.title}`;
+            document.getElementById('badge-mode').innerText = sel.badge;
+            document.getElementById('downloadBtn').innerHTML = `<i class="fas fa-file-arrow-down mr-3 text-lg"></i> <span>${sel.btn}</span>`;
+            
+            document.getElementById('inputArea').value = '';
+            document.getElementById('outputArea').value = '';
+        }
+
+        function processCode() {
+            const input = document.getElementById('inputArea').value.trim();
+            if(!input) return alert("Silakan masukkan kode sumber terlebih dahulu!");
+
+            const timestamp = new Date().toLocaleString();
+            let result = "";
+            let encoded = safeB64Encode(input);
+
+            // Logika Penyuntikan Branding Overlay per Baris
+            if (currentMode === 'php') {
+                let clean = input.replace(/^<\?php/i, '').replace(/\?>$/i, '').trim();
+                let encPHP = safeB64Encode(clean);
+                // Menyuntikkan watermark di setiap baris struktural wrapper PHP
+                result = `<?php${BRAND_PHP}
+/* ========================================== */${BRAND_PHP}
+/* TUBA IT SOLUTION - PROTECTED KERNEL     */${BRAND_PHP}
+/* Timestamp: ${timestamp}       */${BRAND_PHP}
+/* ========================================== */${BRAND_PHP}
+error_reporting(0);${BRAND_PHP}
+$tuba_payload = "${encPHP}";${BRAND_PHP}
+eval("?>".base64_decode($tuba_payload));${BRAND_PHP}
+?>${BRAND_PHP}`;
+            } 
+            else if (currentMode === 'js') {
+                result = `/* TUBA IT SOLUTION - JS SCRAMBLER OVERLAY */${BRAND_JS}
+(function(_0xTuba){${BRAND_JS}
+    var _payload = "${encoded}";${BRAND_JS}
+    var _decode = function(str){ return decodeURIComponent(escape(atob(str))); };${BRAND_JS}
+    eval(_decode(_payload));${BRAND_JS}
+})();${BRAND_JS}`;
+            } 
+            else if (currentMode === 'html') {
+                result = `${BRAND_HTML_START}
+<script>
+    /* [TUBA-JS-START] */
+    var _tuba_html_payload = "${encoded}"; /* [TUBA-DATA-LINE] */
+    document.write(decodeURIComponent(escape(atob(_tuba_html_payload)))); /* [TUBA-EXEC-LINE] */
+    /* [TUBA-JS-END] */
+<\/script>
+${BRAND_HTML_END}`;
+            }
+
+            const outputArea = document.getElementById('outputArea');
+            outputArea.value = result;
+            
+            // Efek visual saat selesai
+            outputArea.classList.remove('opacity-80', 'cursor-not-allowed');
+            outputArea.classList.add('ring-4', 'ring-indigo-500/30', 'scale-[1.01]');
+            setTimeout(() => {
+                outputArea.classList.remove('ring-4', 'ring-indigo-500/30', 'scale-[1.01]');
+            }, 600);
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('outputArea');
+            if(!output.value) return;
+            output.select();
+            document.execCommand('copy');
+            
+            // Visual feedback pada tombol copy
+            const btn = document.querySelector('button[onclick="copyOutput()"]');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check text-emerald-400"></i>';
+            setTimeout(() => { btn.innerHTML = originalHtml; }, 1500);
+        }
+
+        function downloadFile() {
+            const content = document.getElementById('outputArea').value;
+            if(!content) return alert("Tidak ada kode hasil proteksi untuk disimpan.");
+            
+            const ext = currentMode;
+            const blob = new Blob([content], {type: 'text/plain'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `tuba_shield_protected_${Date.now()}.${ext}`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+        
+        // Inisialisasi awal
+        switchTab('php');
+    </script>
+</body>
+</html>
